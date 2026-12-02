@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "train_fraction": 0.8,
+  "grid": [
+    10,
+    10
+  ],
+  "topology": "rectangular",
+  "initialization": "pca",
+  "iterations": 20000,
+  "learning_rate": [
+    0.5,
+    0.01
+  ],
+  "radius": [
+    3.0,
+    1.0
+  ],
+  "neighborhood": "gaussian",
+  "distance": "euclidean",
+  "quantization_recorded_every": 500,
+  "chosen_scaler": "standard",
+  "segments": 3,
+  "outlier_policy": "IQR fences are fit on the training rows and reported. No row is removed.",
+  "data_source": {
+    "requested": "https://www.kaggle.com/datasets/arjunbhasin2013/ccdata",
+    "kaggle_api": "https://www.kaggle.com/api/v1/datasets/download/arjunbhasin2013/ccdata",
+    "kaggle_blocker": "No kaggle.json credentials, and the unauthenticated Kaggle API request timed out.",
+    "file_used": "https://raw.githubusercontent.com/hamzagorgulu/Credit-Card-Dataset-Analysis/main/CC%20GENERAL.csv",
+    "file_check": "8950 data rows and the 18 Kaggle column names, including CUST_ID."
+  },
+  "seeds": {
+    "split": 42,
+    "som": 42,
+    "kmeans": 42,
+    "pca": 42
+  }
+}

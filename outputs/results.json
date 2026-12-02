@@ -1,0 +1,266 @@
+{
+  "inspection": {
+    "rows": 8950,
+    "columns": 18,
+    "duplicate_customer_ids": 0,
+    "duplicate_rows": 0,
+    "missing_values": {
+      "CUST_ID": 0,
+      "BALANCE": 0,
+      "BALANCE_FREQUENCY": 0,
+      "PURCHASES": 0,
+      "ONEOFF_PURCHASES": 0,
+      "INSTALLMENTS_PURCHASES": 0,
+      "CASH_ADVANCE": 0,
+      "PURCHASES_FREQUENCY": 0,
+      "ONEOFF_PURCHASES_FREQUENCY": 0,
+      "PURCHASES_INSTALLMENTS_FREQUENCY": 0,
+      "CASH_ADVANCE_FREQUENCY": 0,
+      "CASH_ADVANCE_TRX": 0,
+      "PURCHASES_TRX": 0,
+      "CREDIT_LIMIT": 1,
+      "PAYMENTS": 0,
+      "MINIMUM_PAYMENTS": 313,
+      "PRC_FULL_PAYMENT": 0,
+      "TENURE": 0
+    }
+  },
+  "data_source": {
+    "requested": "https://www.kaggle.com/datasets/arjunbhasin2013/ccdata",
+    "kaggle_api": "https://www.kaggle.com/api/v1/datasets/download/arjunbhasin2013/ccdata",
+    "kaggle_blocker": "No kaggle.json credentials, and the unauthenticated Kaggle API request timed out.",
+    "file_used": "https://raw.githubusercontent.com/hamzagorgulu/Credit-Card-Dataset-Analysis/main/CC%20GENERAL.csv",
+    "file_check": "8950 data rows and the 18 Kaggle column names, including CUST_ID."
+  },
+  "train_rows": 7160,
+  "eval_rows": 1790,
+  "outlier_rows_train": 4974,
+  "outlier_share_train": 0.6946927374301676,
+  "outlier_counts_by_feature_train": {
+    "BALANCE": 575,
+    "BALANCE_FREQUENCY": 1188,
+    "PURCHASES": 641,
+    "ONEOFF_PURCHASES": 824,
+    "INSTALLMENTS_PURCHASES": 695,
+    "CASH_ADVANCE": 800,
+    "PURCHASES_FREQUENCY": 0,
+    "ONEOFF_PURCHASES_FREQUENCY": 747,
+    "PURCHASES_INSTALLMENTS_FREQUENCY": 0,
+    "CASH_ADVANCE_FREQUENCY": 279,
+    "CASH_ADVANCE_TRX": 644,
+    "PURCHASES_TRX": 610,
+    "CREDIT_LIMIT": 200,
+    "PAYMENTS": 645,
+    "MINIMUM_PAYMENTS": 752,
+    "PRC_FULL_PAYMENT": 1109,
+    "TENURE": 1099,
+    "PURCHASES_TO_LIMIT": 511,
+    "CASH_ADVANCE_TO_LIMIT": 659,
+    "PAYMENTS_TO_LIMIT": 577,
+    "BALANCE_TO_LIMIT": 3
+  },
+  "scaler_comparison": {
+    "minmax": {
+      "quantization_error_scaled_final": 0.28821512303790003,
+      "mean_distance_original_units_train": 4070.8045513945954,
+      "note": "Scaled quantization errors use different units and are not compared directly."
+    },
+    "standard": {
+      "quantization_error_scaled_final": 2.1112030678235914,
+      "mean_distance_original_units_train": 3197.624832554421,
+      "note": "Scaled quantization errors use different units and are not compared directly."
+    }
+  },
+  "chosen_scaler": "standard",
+  "k_selection": [
+    {
+      "k": 3,
+      "silhouette_train": 0.16599752274822605,
+      "davies_bouldin_train": 1.8478887696192503
+    },
+    {
+      "k": 4,
+      "silhouette_train": 0.1427564026345672,
+      "davies_bouldin_train": 1.8491975748816376
+    },
+    {
+      "k": 5,
+      "silhouette_train": 0.15718245087352833,
+      "davies_bouldin_train": 1.6795975273577928
+    }
+  ],
+  "chosen_k": 3,
+  "empty_neurons": 0,
+  "neurons": 100,
+  "segment_sizes": {
+    "0": {
+      "train_customers": 1034,
+      "eval_customers": 273,
+      "all_customers": 1307,
+      "share_of_all_customers": 0.14603351955307262
+    },
+    "1": {
+      "train_customers": 2148,
+      "eval_customers": 532,
+      "all_customers": 2680,
+      "share_of_all_customers": 0.2994413407821229
+    },
+    "2": {
+      "train_customers": 3978,
+      "eval_customers": 985,
+      "all_customers": 4963,
+      "share_of_all_customers": 0.5545251396648044
+    }
+  },
+  "metrics": {
+    "som_silhouette_train": 0.16599752274822605,
+    "som_silhouette_eval": 0.16643759645587064,
+    "kmeans_silhouette_train": 0.17528812404927913,
+    "kmeans_silhouette_eval": 0.17284374677161946,
+    "adjusted_rand_train": 0.6303499683487553,
+    "adjusted_rand_eval": 0.6318724459644087,
+    "som_davies_bouldin_train": 1.8478887696192503,
+    "kmeans_davies_bouldin_train": 1.7850847913544936,
+    "metric_limits": "Silhouette and Davies-Bouldin are computed in the chosen scaled space. They favor compact clusters and do not measure marketing value. Adjusted Rand compares the two labelings; it is not an accuracy."
+  },
+  "pca_variance_ratio": [
+    0.2403808271959312,
+    0.18396978816966958,
+    0.10210685905398183
+  ],
+  "final_quantization_error_scaled": 2.1112030678235914,
+  "descriptions": [
+    {
+      "segment": 0,
+      "label": "High-purchase payers",
+      "high_features": [
+        "ONEOFF_PURCHASES_FREQUENCY",
+        "PURCHASES_TRX",
+        "PURCHASES"
+      ],
+      "low_features": [],
+      "means": {
+        "BALANCE": 2130.38454754935,
+        "BALANCE_FREQUENCY": 0.9779391775057382,
+        "PURCHASES": 3992.8002677888294,
+        "ONEOFF_PURCHASES": 2667.05700841622,
+        "INSTALLMENTS_PURCHASES": 1326.2023259372609,
+        "CASH_ADVANCE": 510.9207243014537,
+        "PURCHASES_FREQUENCY": 0.9329306220351951,
+        "ONEOFF_PURCHASES_FREQUENCY": 0.7172350221882172,
+        "PURCHASES_INSTALLMENTS_FREQUENCY": 0.65285654475899,
+        "CASH_ADVANCE_FREQUENCY": 0.06957895944912013,
+        "CASH_ADVANCE_TRX": 1.6426931905126243,
+        "PURCHASES_TRX": 52.184391736801835,
+        "CREDIT_LIMIT": 7325.057383320582,
+        "PAYMENTS": 3909.666828274675,
+        "MINIMUM_PAYMENTS": 1134.1205979730355,
+        "PRC_FULL_PAYMENT": 0.3033446426931905,
+        "TENURE": 11.875286916602908
+      },
+      "proposed_action": "Purchase volume is high and the full-payment rate is above the portfolio average. A rewards offer is more consistent with this profile than a balance-transfer offer."
+    },
+    {
+      "segment": 1,
+      "label": "Cash-advance users",
+      "high_features": [
+        "CASH_ADVANCE_FREQUENCY",
+        "CASH_ADVANCE_TRX",
+        "BALANCE"
+      ],
+      "low_features": [
+        "PURCHASES_FREQUENCY",
+        "PURCHASES_INSTALLMENTS_FREQUENCY"
+      ],
+      "means": {
+        "BALANCE": 3101.8440641809702,
+        "BALANCE_FREQUENCY": 0.9757898149253731,
+        "PURCHASES": 273.5594589552239,
+        "ONEOFF_PURCHASES": 182.07980223880597,
+        "INSTALLMENTS_PURCHASES": 91.52505597014925,
+        "CASH_ADVANCE": 2499.946762447761,
+        "PURCHASES_FREQUENCY": 0.1728414593283582,
+        "ONEOFF_PURCHASES_FREQUENCY": 0.08144715597014926,
+        "PURCHASES_INSTALLMENTS_FREQUENCY": 0.10299117313432836,
+        "CASH_ADVANCE_FREQUENCY": 0.3285591985074627,
+        "CASH_ADVANCE_TRX": 8.453358208955224,
+        "PURCHASES_TRX": 3.8358208955223883,
+        "CREDIT_LIMIT": 4938.888511985821,
+        "PAYMENTS": 2041.2981861085823,
+        "MINIMUM_PAYMENTS": 1508.5357837854451,
+        "PRC_FULL_PAYMENT": 0.02222545,
+        "TENURE": 11.48731343283582
+      },
+      "proposed_action": "Cash-advance activity is high relative to the portfolio and purchase volume is below the portfolio average. A cash-advance fee review and a repayment plan fit this profile better than a purchase reward."
+    },
+    {
+      "segment": 2,
+      "label": "Moderate-activity majority",
+      "high_features": [],
+      "low_features": [],
+      "means": {
+        "BALANCE": 585.2700004164819,
+        "BALANCE_FREQUENCY": 0.7975599002619383,
+        "PURCHASES": 609.9040822083417,
+        "ONEOFF_PURCHASES": 267.6802518637921,
+        "INSTALLMENTS_PURCHASES": 342.6197521660286,
+        "CASH_ADVANCE": 280.7305554188999,
+        "PURCHASES_FREQUENCY": 0.5452512540801935,
+        "ONEOFF_PURCHASES_FREQUENCY": 0.13223689623211765,
+        "PURCHASES_INSTALLMENTS_FREQUENCY": 0.4296623733628853,
+        "CASH_ADVANCE_FREQUENCY": 0.04796740701188797,
+        "CASH_ADVANCE_TRX": 0.8613741688494861,
+        "PURCHASES_TRX": 10.712875277050172,
+        "CREDIT_LIMIT": 3508.8184037063684,
+        "PAYMENTS": 993.5570808575458,
+        "MINIMUM_PAYMENTS": 424.8829680224024,
+        "PRC_FULL_PAYMENT": 0.18531340922828934,
+        "TENURE": 11.439250453354825
+      },
+      "proposed_action": "This segment is not high on the strongest spending or borrowing features. A small reactivation offer is more consistent than a credit-limit increase."
+    }
+  ],
+  "anova_top": [
+    {
+      "feature": "ONEOFF_PURCHASES_FREQUENCY",
+      "f_statistic": 4747.077820617337,
+      "p_value": 0.0
+    },
+    {
+      "feature": "PURCHASES_TRX",
+      "f_statistic": 3027.124774580618,
+      "p_value": 0.0
+    },
+    {
+      "feature": "CASH_ADVANCE_FREQUENCY",
+      "f_statistic": 2990.5088253402987,
+      "p_value": 0.0
+    },
+    {
+      "feature": "PURCHASES_FREQUENCY",
+      "f_statistic": 2688.234536587874,
+      "p_value": 0.0
+    },
+    {
+      "feature": "PURCHASES",
+      "f_statistic": 2300.9278159346736,
+      "p_value": 0.0
+    },
+    {
+      "feature": "BALANCE",
+      "f_statistic": 1888.9194020889252,
+      "p_value": 0.0
+    },
+    {
+      "feature": "ONEOFF_PURCHASES",
+      "f_statistic": 1635.1871501593919,
+      "p_value": 0.0
+    },
+    {
+      "feature": "CASH_ADVANCE_TRX",
+      "f_statistic": 1492.163104680675,
+      "p_value": 0.0
+    }
+  ],
+  "ai_assisted": true
+}
